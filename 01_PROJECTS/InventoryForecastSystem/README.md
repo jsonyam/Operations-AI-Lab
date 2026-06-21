@@ -54,25 +54,25 @@ Email Notification Delivery
 
 ### Airtable Inventory Database
 
-![Airtable Inventory Database](screenshots/Airtable%20Inventory%20Items.png)
+![Airtable Inventory Database](https://raw.githubusercontent.com/jsonyam/Operations-AI-Lab/main/01_PROJECTS/InventoryForecastSystem/screenshots/Airtable%20Inventory%20Items.png)
 
 ---
 
 ### n8n Workflow Canvas
 
-![n8n Workflow](screenshots/n8n%20Workflow%20Canvas.png)
+![n8n Workflow Canvas](https://raw.githubusercontent.com/jsonyam/Operations-AI-Lab/main/01_PROJECTS/InventoryForecastSystem/screenshots/n8n%20Workflow%20Canvas.png)
 
 ---
 
 ### Generated Google Sheets Report
 
-![Generated Google Sheet](screenshots/Generated%20Google%20Sheet.png)
+![Generated Google Sheet](https://raw.githubusercontent.com/jsonyam/Operations-AI-Lab/main/01_PROJECTS/InventoryForecastSystem/screenshots/Generated%20Google%20Sheet.png)
 
 ---
 
 ### Email Notification
 
-![Email Notification](screenshots/Email%20Received.png)
+![Email Notification](https://raw.githubusercontent.com/jsonyam/Operations-AI-Lab/main/01_PROJECTS/InventoryForecastSystem/screenshots/Email%20Received.png)
 
 ---
 
