@@ -2,25 +2,25 @@
 
 ## Project Overview
 
-An end-to-end inventory monitoring automation solution designed to help operations teams identify replenishment risks, generate inventory reports, and automatically notify stakeholders before stockouts occur.
+An end-to-end inventory monitoring automation solution built using Airtable, n8n, Google Sheets, and Gmail.
 
-Built using Airtable, n8n, Google Sheets, and Gmail.
+The system automatically identifies products requiring replenishment, generates inventory reports, updates alert statuses, and sends email notifications.
 
 ---
 
 ## Business Challenge
 
-Many businesses rely on manual inventory reviews to determine when products need replenishment.
+Many organizations still monitor inventory manually using spreadsheets and periodic reviews.
 
-This often leads to:
+This often results in:
 
 * Delayed purchasing decisions
-* Stockouts
-* Lost sales opportunities
-* Excess manual reporting
-* Limited inventory visibility
+* Inventory stockouts
+* Excess inventory carrying costs
+* Limited operational visibility
+* Manual reporting effort
 
-This project automates the inventory monitoring process and provides proactive replenishment alerts.
+This project automates inventory monitoring and provides proactive replenishment alerts.
 
 ---
 
@@ -50,18 +50,44 @@ Email Notification Delivery
 
 ---
 
+## Screenshots
+
+### Airtable Inventory Database
+
+![Airtable Inventory Database](screenshots/Airtable%20Inventory%20Items.png)
+
+---
+
+### n8n Workflow Canvas
+
+![n8n Workflow](screenshots/n8n%20Workflow%20Canvas.png)
+
+---
+
+### Generated Google Sheets Report
+
+![Generated Google Sheet](screenshots/Generated%20Google%20Sheet.png)
+
+---
+
+### Email Notification
+
+![Email Notification](screenshots/Email%20Received.png)
+
+---
+
 ## Key Features
 
 ### Automated Inventory Monitoring
 
-* Tracks current stock levels
-* Calculates reorder requirements
-* Identifies critical inventory risks
+* Current stock tracking
+* Reorder point monitoring
+* Inventory risk identification
 
 ### Replenishment Intelligence
 
-* Reorder point monitoring
-* Recommended order quantity calculations
+* Reorder point calculations
+* Recommended order quantities
 * Inventory risk classification
 
 ### Automated Reporting
@@ -93,7 +119,7 @@ Email Notification Delivery
 
 ## Workflow Process
 
-1. Search inventory records in Airtable
+1. Search inventory records from Airtable
 2. Identify products requiring replenishment
 3. Generate inventory report
 4. Create Google Sheets report
@@ -103,29 +129,9 @@ Email Notification Delivery
 
 ---
 
-## Screenshots
-
-### Airtable Inventory Database
-
-See screenshots folder.
-
-### n8n Workflow
-
-See screenshots folder.
-
-### Generated Google Sheets Report
-
-See screenshots folder.
-
-### Email Notification
-
-See screenshots folder.
-
----
-
 ## Business Impact
 
-This solution reduces manual inventory monitoring effort and improves replenishment visibility by automatically identifying inventory risks and notifying stakeholders.
+This solution reduces manual inventory monitoring effort while improving replenishment visibility and operational responsiveness.
 
 ---
 
@@ -133,33 +139,34 @@ This solution reduces manual inventory monitoring effort and improves replenishm
 
 * Operations Analysis
 * Inventory Management
-* Business Process Automation
 * Airtable Development
 * n8n Workflow Design
 * Systems Integration
+* Process Automation
 * Reporting Automation
-* Process Documentation
+* Business Process Improvement
 
 ---
 
-## Current Status
+## Sprint 1 Deliverables
 
-### Sprint 1 Complete
+✅ Airtable Inventory Database
 
-Completed Deliverables:
+✅ Inventory Monitoring Logic
 
-* Airtable Inventory Database
-* Inventory Monitoring Logic
-* Google Sheets Reporting
-* Alert Status Automation
-* Gmail Notification Integration
-* GitHub Documentation
+✅ Google Sheets Report Generation
+
+✅ Alert Status Automation
+
+✅ Gmail Notification Integration
+
+✅ GitHub Documentation
 
 ---
 
-## Next Phase
+## Future Enhancements
 
-* Dynamic Google Sheets Links
+* Dynamic Google Sheets Report Links
 * AI Generated Executive Summaries
 * Personalized Email Notifications
 * Daily Scheduled Execution
@@ -170,6 +177,6 @@ Completed Deliverables:
 
 ## Author
 
-Jayson Yam
+**Jayson Yam**
 
 Operations • ERP • Inventory • AI Automation
