@@ -1,194 +1,175 @@
-\# Inventory Forecast \& Replenishment Monitoring System
+# Inventory Forecast & Replenishment Monitoring System
 
+## Project Overview
 
+An end-to-end inventory monitoring automation solution designed to help operations teams identify replenishment risks, generate inventory reports, and automatically notify stakeholders before stockouts occur.
 
-\## Overview
+Built using Airtable, n8n, Google Sheets, and Gmail.
 
+---
 
+## Business Challenge
 
-An inventory monitoring and replenishment automation solution built using Airtable, n8n, Google Sheets, and Gmail.
+Many businesses rely on manual inventory reviews to determine when products need replenishment.
 
+This often leads to:
 
+* Delayed purchasing decisions
+* Stockouts
+* Lost sales opportunities
+* Excess manual reporting
+* Limited inventory visibility
 
-The system automatically identifies products requiring replenishment, generates inventory reports, updates alert statuses, and sends email notifications.
+This project automates the inventory monitoring process and provides proactive replenishment alerts.
 
+---
 
+## Solution Architecture
 
-\---
-
-
-
-\## Business Problem
-
-
-
-Operations teams often monitor inventory manually, leading to delayed replenishment decisions and stockout risks.
-
-
-
-This solution automates inventory monitoring and reporting.
-
-
-
-\---
-
-
-
-\## Features
-
-
-
-\* Inventory monitoring
-
-\* Reorder point calculation
-
-\* Low stock detection
-
-\* Inventory risk monitoring
-
-\* Automated Google Sheets report generation
-
-\* Automated Airtable updates
-
-\* Automated Gmail notifications
-
-\* Duplicate alert prevention using Alert Sent flag
-
-
-
-\---
-
-
-
-\## Technology Stack
-
-
-
-\* Airtable
-
-\* n8n
-
-\* Google Sheets
-
-\* Gmail
-
-\* JavaScript
-
-
-
-\---
-
-
-
-\## Current Workflow
-
-
-
-Airtable Inventory Items
-
-
+Airtable Inventory Database
 
 ↓
 
-
-
-Search Records
-
-
+Inventory Monitoring Logic
 
 ↓
 
-
-
-Create Spreadsheet
-
-
+n8n Automation Workflow
 
 ↓
 
-
-
-Generate Report
-
-
+Google Sheets Report Generation
 
 ↓
 
-
-
-Append Rows
-
-
+Airtable Alert Status Update
 
 ↓
 
+Email Notification Delivery
 
+---
 
-Update Alert Sent Status
+## Key Features
 
+### Automated Inventory Monitoring
 
+* Tracks current stock levels
+* Calculates reorder requirements
+* Identifies critical inventory risks
 
-↓
+### Replenishment Intelligence
 
+* Reorder point monitoring
+* Recommended order quantity calculations
+* Inventory risk classification
 
+### Automated Reporting
 
-Send Email Notification
+* Google Sheets report generation
+* Structured inventory reporting
+* Historical report storage
 
+### Notification Management
 
+* Automated email alerts
+* Duplicate alert prevention
+* Alert status tracking
 
-\---
+---
 
+## Technology Stack
 
+| Layer         | Technology    |
+| ------------- | ------------- |
+| Database      | Airtable      |
+| Automation    | n8n           |
+| Reporting     | Google Sheets |
+| Notifications | Gmail         |
+| Logic         | JavaScript    |
+| Documentation | GitHub        |
 
-\## Sprint 1 Status
+---
 
+## Workflow Process
 
+1. Search inventory records in Airtable
+2. Identify products requiring replenishment
+3. Generate inventory report
+4. Create Google Sheets report
+5. Update Airtable alert status
+6. Send email notification
+7. Prevent duplicate alerts
 
-Completed
+---
 
+## Screenshots
 
+### Airtable Inventory Database
 
-\* Airtable Inventory Database
+See screenshots folder.
 
-\* Inventory Monitoring Workflow
+### n8n Workflow
 
-\* Google Sheets Report Generation
+See screenshots folder.
 
-\* Alert Status Update Automation
+### Generated Google Sheets Report
 
-\* Gmail Notification Integration
+See screenshots folder.
 
+### Email Notification
 
+See screenshots folder.
 
-\---
+---
 
+## Business Impact
 
+This solution reduces manual inventory monitoring effort and improves replenishment visibility by automatically identifying inventory risks and notifying stakeholders.
 
-\## Screenshots
+---
 
+## Skills Demonstrated
 
+* Operations Analysis
+* Inventory Management
+* Business Process Automation
+* Airtable Development
+* n8n Workflow Design
+* Systems Integration
+* Reporting Automation
+* Process Documentation
 
-See the screenshots folder.
+---
 
+## Current Status
 
+### Sprint 1 Complete
 
-\---
+Completed Deliverables:
 
+* Airtable Inventory Database
+* Inventory Monitoring Logic
+* Google Sheets Reporting
+* Alert Status Automation
+* Gmail Notification Integration
+* GitHub Documentation
 
+---
 
-\## Future Enhancements
+## Next Phase
 
+* Dynamic Google Sheets Links
+* AI Generated Executive Summaries
+* Personalized Email Notifications
+* Daily Scheduled Execution
+* Dashboard Reporting
+* Advanced Inventory Forecasting
 
+---
 
-\* Dynamic Google Sheet Link in Email
+## Author
 
-\* AI Generated Executive Summary
+Jayson Yam
 
-\* Personalized Recipient Messaging
-
-\* Alert Frequency Controls
-
-\* Dashboard Reporting
-
-
-
+Operations • ERP • Inventory • AI Automation
