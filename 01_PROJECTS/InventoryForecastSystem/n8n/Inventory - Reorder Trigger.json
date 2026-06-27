@@ -1,0 +1,404 @@
+{
+  "name": "Inventory - Reorder Trigger",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -912,
+        -592
+      ],
+      "id": "6f86d0f0-e747-4ad2-9ec3-a334b71b10dd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appfvFD6l4RGQ4pK0",
+          "mode": "list",
+          "cachedResultName": "Inventory Forecast & Replenishment Monitoring System",
+          "cachedResultUrl": "https://airtable.com/appfvFD6l4RGQ4pK0"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl6HswkXN7KmVeVP",
+          "mode": "list",
+          "cachedResultName": "Inventory Items",
+          "cachedResultUrl": "https://airtable.com/appfvFD6l4RGQ4pK0/tbl6HswkXN7KmVeVP"
+        },
+        "filterByFormula": "AND(   {Reorder Required} = \"YES\",   {Alert Sent} = \"NO\" )",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        -752,
+        -592
+      ],
+      "id": "2763bc0c-a245-413f-a193-6c5612f97054",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "gHAH8T5sGSn6qaBb",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $items(\"Search records\").map(item => {\n  const fields = item.json.fields || {};\n\n  return {\n    json: {\n      id: item.json.id,\n\n      SKU: fields[\"SKU\"] || \"\",\n      \"Product Name\": fields[\"Product Name\"] || \"\",\n      Category: fields[\"Category\"] || \"\",\n\n      \"Current Stock\":\n        fields[\"Current Stock On Hand\"] ??\n        fields[\"Current Stock\"] ??\n        0,\n\n      \"Reorder Point\":\n        fields[\"Reorder Point\"] ?? 0,\n\n      \"Reorder Required\":\n        fields[\"Reorder Required\"] || \"NO\",\n\n      \"Alert Message\":\n        `Stock Alert: ${fields[\"Product Name\"] || \"Unknown\"} (SKU: ${fields[\"SKU\"] || \"N/A\"}) requires reorder`,\n\n      Supplier:\n        Array.isArray(fields[\"Suppliers\"])\n          ? fields[\"Suppliers\"][0]\n          : \"Unknown\",\n\n      \"Alert Status\": \"Open\",\n\n      \"Alert Date\": new Date().toISOString()\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        -592
+      ],
+      "id": "17a18c1d-419d-4f25-86b5-3e7d4aa29f00",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "=Inventory Alert Report - {{ $now.toFormat('yyyy-MM-dd HHmm') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -528,
+        -592
+      ],
+      "id": "0923ee2e-e8d3-499e-bb58-027af014f71c",
+      "name": "Create spreadsheet",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bejx1IcMnqeR2hwK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{$node[\"Create spreadsheet\"].json[\"spreadsheetId\"]}}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BlEdkgvqgSchpaLAoF7RgNpfJJdo2YiL19K3Pqb-Wcc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "SKU": "={{$json[\"SKU\"]}}",
+            "Product Name": "={{$json[\"Product Name\"]}}",
+            "Category": "={{$json[\"Category\"]}}",
+            "Current Stock": "={{$json[\"Current Stock\"]}}",
+            "Reorder Point": "={{$json[\"Reorder Point\"]}}",
+            "Reorder Required": "={{$json[\"Reorder Required\"]}}",
+            "Alert Message": "={{$json[\"Alert Message\"]}}",
+            "Alert Status": "={{$json[\"Alert Status\"]}}",
+            "Alert Date": "={{$json[\"Alert Date\"]}}",
+            "Supplier": "={{$json[\"Supplier\"]}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "SKU",
+              "displayName": "SKU",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Current Stock",
+              "displayName": "Current Stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reorder Point",
+              "displayName": "Reorder Point",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reorder Required",
+              "displayName": "Reorder Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alert Message",
+              "displayName": "Alert Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alert Status",
+              "displayName": "Alert Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alert Date",
+              "displayName": "Alert Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Supplier",
+              "displayName": "Supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        -592
+      ],
+      "id": "e5588e0d-6007-448d-95ef-a02ccbef1258",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bejx1IcMnqeR2hwK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRecords = $('Search records').all();\n\nif (!allRecords || allRecords.length === 0) {\n  return [{ json: { skipped: true } }];\n}\n\nconst records = allRecords.map(item => ({\n  id: item.json.id,\n  fields: {\n    \"Alert Sent\": \"YES\"\n  }\n}));\n\nconst chunks = [];\n\nfor (let i = 0; i < records.length; i += 10) {\n  chunks.push({\n    json: {\n      body: JSON.stringify({\n        records: records.slice(i, i + 10),\n        typecast: true\n      })\n    }\n  });\n}\n\nreturn chunks;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        -592
+      ],
+      "id": "09917287-364e-424c-b539-394c99c71417",
+      "name": "Build PATCH Payload"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://api.airtable.com/v0/appfvFD6l4RGQ4pK0/tbl6HswkXN7KmVeVP",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        240,
+        -592
+      ],
+      "id": "6357e498-ae59-457c-b336-4adc1c1232dd",
+      "name": "Update Alert Sent",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rUXftvE1e2RyIPuw",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "json2011@gmail.com",
+        "subject": "Inventory Alert Report Generated",
+        "message": "=<p><strong>Report Link:</strong></p>\n\n<p>\n<a href=\"https://docs.google.com/spreadsheets/d/{{$item(0).$node[\"Create spreadsheet\"].json[\"spreadsheetId\"]}}/edit\">\nOpen Inventory Report\n</a>\n</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -592
+      ],
+      "id": "fa5d51bf-2d23-42e3-bd2d-1b4cb0bda660",
+      "name": "Send a message",
+      "webhookId": "d3de5b00-30e0-4bd7-850f-3fcaa1b62266",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5KxMBBXIv9p5DRPP",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "Create spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Build PATCH Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build PATCH Payload": {
+      "main": [
+        [
+          {
+            "node": "Update Alert Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Alert Sent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "6fceec0c-171b-473a-9bf1-d251782eb8af",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "effe828b662368959760d5501503ce56f21c637b6e0aa79492d263129d408b5f"
+  },
+  "nodeGroups": [],
+  "id": "ulnn73uWSLri6zVR",
+  "tags": []
+}
